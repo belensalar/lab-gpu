@@ -1,0 +1,22 @@
+#!/bin/bash
+
+#SBATCH --partition=bohr-gpu
+#SBATCH --chdir=/home/alumno21/lab-gpu
+#SBATCH --cpus-per-task=1
+#SBATCH -J submit_Pi-gpu_bohr-alumno21.sb
+
+module load anaconda/2025.06
+
+#Cargar CUDA
+module load cuda/12.3
+NOTEBOOK="pi-gpu-alumno21.ipynb"
+
+echo "Ejecutando con 10**7"
+time -p ipython "$NOTEBOOK" $((10**7))
+
+echo "Ejecutando con 10**8"
+time -p ipython "$NOTEBOOK" $((10**8))
+
+module unload anaconda/2025.06
+module unload cuda/12.3
+
